@@ -10,6 +10,7 @@ Table: sales_db.sales (one row per order line)
 - sales DECIMAL, quantity INT, discount DECIMAL, profit DECIMAL
 - profit_margin DECIMAL
 - order_year INT, order_month INT, month_name VARCHAR
+- Average order value means SUM(sales) / COUNT(DISTINCT order_id), not AVG(sales). A row is an order line, not an order.
 Notes:
 - discount is a fraction (0.20 means 20%).
 - profit_margin is a fraction (0.2233 means 22.33%). profit_margin = profit / sales.

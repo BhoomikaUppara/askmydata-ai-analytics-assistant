@@ -37,7 +37,7 @@
     "question": "Total sales by region in 2024",
     "status": "PASS",
     "error": "",
-    "ai_sql": "SELECT region, SUM(sales) AS total_sales FROM sales_db.sales WHERE order_year = 2024 GROUP BY region ORDER BY total_sales DESC"
+    "ai_sql": "SELECT region, SUM(sales) AS total_sales FROM sales_db.sales WHERE order_year = 2024 GROUP BY region"
   },
   {
     "id": 6,
@@ -45,7 +45,7 @@
     "question": "What is the average discount by category?",
     "status": "PASS",
     "error": "",
-    "ai_sql": "SELECT category, AVG(discount) AS average_discount FROM sales_db.sales GROUP BY category"
+    "ai_sql": "SELECT category, AVG(discount) FROM sales_db.sales GROUP BY category"
   },
   {
     "id": 7,
@@ -77,7 +77,7 @@
     "question": "Top 3 products by profit in each region",
     "status": "PASS",
     "error": "",
-    "ai_sql": "SELECT region, product_name, total_profit\nFROM (\n    SELECT region, product_name, SUM(profit) AS total_profit,\n           ROW_NUMBER() OVER (PARTITION BY region ORDER BY SUM(profit) DESC) as rn\n    FROM sales_db.sales\n    GROUP BY region, product_name\n) t\nWHERE rn <= 3"
+    "ai_sql": "SELECT region, product_name, total_profit\nFROM (\n    SELECT region, product_name, SUM(profit) AS total_profit,\n           ROW_NUMBER() OVER (PARTITION BY region ORDER BY SUM(profit) DESC) as rnk\n    FROM sales_db.sales\n    GROUP BY region, product_name\n) ranked\nWHERE rnk <= 3"
   },
   {
     "id": 11,
@@ -165,7 +165,7 @@
     "question": "What is the average monthly income by job role?",
     "status": "PASS",
     "error": "",
-    "ai_sql": "SELECT job_role, AVG(monthly_income) AS avg_monthly_income FROM hr_analytics.hr_clean GROUP BY job_role"
+    "ai_sql": "SELECT job_role, AVG(monthly_income) FROM hr_analytics.hr_clean GROUP BY job_role"
   },
   {
     "id": 22,
@@ -189,7 +189,7 @@
     "question": "How many employees are there in each age group?",
     "status": "PASS",
     "error": "",
-    "ai_sql": "SELECT age_group, COUNT(*) AS employee_count FROM hr_analytics.hr_clean GROUP BY age_group ORDER BY age_group;"
+    "ai_sql": "SELECT age_group, COUNT(*) AS employee_count FROM hr_analytics.hr_clean GROUP BY age_group"
   },
   {
     "id": 25,
@@ -213,7 +213,7 @@
     "question": "Top 3 customer names by total sales in each segment",
     "status": "PASS",
     "error": "",
-    "ai_sql": "WITH ranked_customers AS (\n    SELECT \n        segment,\n        customer_name,\n        SUM(sales) AS total_sales,\n        ROW_NUMBER() OVER(PARTITION BY segment ORDER BY SUM(sales) DESC) AS rk\n    FROM sales_db.sales\n    GROUP BY segment, customer_name\n)\nSELECT \n    segment,\n    customer_name,\n    total_sales\nFROM ranked_customers\nWHERE rk <= 3\nORDER BY segment, total_sales DESC;"
+    "ai_sql": "SELECT segment, customer_name, total_sales\nFROM (\n    SELECT segment, customer_name, SUM(sales) AS total_sales,\n           ROW_NUMBER() OVER (PARTITION BY segment ORDER BY SUM(sales) DESC) AS rn\n    FROM sales_db.sales\n    GROUP BY segment, customer_name\n) ranked\nWHERE rn <= 3"
   },
   {
     "id": 28,
@@ -221,7 +221,7 @@
     "question": "For each region, which category has the highest total sales?",
     "status": "PASS",
     "error": "",
-    "ai_sql": "SELECT region, category, total_sales\nFROM (\n    SELECT region, category, SUM(sales) AS total_sales,\n           ROW_NUMBER() OVER (PARTITION BY region ORDER BY SUM(sales) DESC) as rn\n    FROM sales_db.sales\n    GROUP BY region, category\n) t\nWHERE rn = 1"
+    "ai_sql": "SELECT region, category, total_sales\nFROM (\n    SELECT region, category, SUM(sales) AS total_sales,\n           ROW_NUMBER() OVER (PARTITION BY region ORDER BY SUM(sales) DESC) as rn\n    FROM sales_db.sales\n    GROUP BY region, category\n) ranked\nWHERE rn = 1"
   },
   {
     "id": 29,
@@ -237,6 +237,78 @@
     "question": "What is the sales growth percentage from 2024 to 2025?",
     "status": "PASS",
     "error": "",
-    "ai_sql": "SELECT \n    ((SUM(CASE WHEN order_year = 2025 THEN sales ELSE 0 END) - SUM(CASE WHEN order_year = 2024 THEN sales ELSE 0 END)) / SUM(CASE WHEN order_year = 2024 THEN sales ELSE 0 END)) * 100 AS sales_growth_percentage\nFROM sales_db.sales\nWHERE order_year IN (2024, 2025)"
+    "ai_sql": "SELECT (SUM(CASE WHEN order_year = 2025 THEN sales ELSE 0 END) - SUM(CASE WHEN order_year = 2024 THEN sales ELSE 0 END)) / SUM(CASE WHEN order_year = 2024 THEN sales ELSE 0 END) * 100 AS sales_growth_percentage FROM sales_db.sales WHERE order_year IN (2024, 2025)"
+  },
+  {
+    "id": 31,
+    "difficulty": "tricky",
+    "question": "Which region is doing best?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT region FROM sales_db.sales GROUP BY region ORDER BY SUM(sales) DESC LIMIT 1"
+  },
+  {
+    "id": 32,
+    "difficulty": "tricky",
+    "question": "total sales by regoin in 2024",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT region, SUM(sales) AS total_sales FROM sales_db.sales WHERE order_year = 2024 GROUP BY region"
+  },
+  {
+    "id": 33,
+    "difficulty": "tricky",
+    "question": "Which products are losing money?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT product_name FROM sales_db.sales GROUP BY product_name HAVING SUM(profit) < 0"
+  },
+  {
+    "id": 34,
+    "difficulty": "tricky",
+    "question": "What percentage of employees have left?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT AVG(attrition_flag) * 100 FROM hr_analytics.hr_clean"
+  },
+  {
+    "id": 35,
+    "difficulty": "tricky",
+    "question": "Average order value",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT SUM(sales) / COUNT(DISTINCT order_id) FROM sales_db.sales"
+  },
+  {
+    "id": 36,
+    "difficulty": "tricky",
+    "question": "Which month has the highest sales across all years?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT month_name FROM sales_db.sales GROUP BY order_month, month_name ORDER BY SUM(sales) DESC LIMIT 1"
+  },
+  {
+    "id": 37,
+    "difficulty": "tricky",
+    "question": "Which department has the most employees working overtime?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT department FROM hr_analytics.hr_clean WHERE overtime = 'Yes' GROUP BY department ORDER BY COUNT(*) DESC LIMIT 1"
+  },
+  {
+    "id": 38,
+    "difficulty": "tricky",
+    "question": "What is the profit per unit sold in each category?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT category, SUM(profit) / SUM(quantity) AS profit_per_unit FROM sales_db.sales GROUP BY category"
+  },
+  {
+    "id": 40,
+    "difficulty": "tricky",
+    "question": "Show employees with salary above 5000",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT employee_id, age, gender, department, job_role, education, monthly_income, overtime, job_satisfaction, performance_rating, distance_from_home, total_working_years, years_at_company, attrition, attrition_flag, age_group, tenure_group FROM hr_analytics.hr_clean WHERE monthly_income > 5000"
   }
 ]

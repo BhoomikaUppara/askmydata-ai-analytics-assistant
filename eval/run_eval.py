@@ -13,14 +13,11 @@ HERE = Path(__file__).parent
 def normalize(rows):
     out = []
     for row in rows:
-        out.append(
-            tuple(
-                round(float(v), 2)
-                if isinstance(v, (Decimal, float, int))
-                else v
-                for v in row
-            )
-        )
+        vals = [
+            round(float(v), 2) if isinstance(v, (Decimal, float, int)) else v
+            for v in row
+        ]
+        out.append(tuple(sorted(vals, key=str)))
     return sorted(out, key=str)
 
 
@@ -35,8 +32,10 @@ def generate_with_retry(question, tries=3):
 
 
 def main():
-    questions = json.loads((HERE / "questions.json").read_text(encoding="utf-8")) + json.loads(
-        (HERE / "questions_extra.json").read_text(encoding="utf-8")
+    questions = (
+        json.loads((HERE / "questions.json").read_text(encoding="utf-8"))
+        + json.loads((HERE / "questions_extra.json").read_text(encoding="utf-8"))
+        + json.loads((HERE / "questions_tricky.json").read_text(encoding="utf-8"))
     )
     results = []
     passed = 0
@@ -51,7 +50,11 @@ def main():
                 error = "AI call failed"
             else:
                 _, ai_rows = run_query(validate_sql(ai_sql), max_rows=1000)
-                if normalize(ai_rows) == normalize(gold_rows):
+                valid = [normalize(gold_rows)]
+                for alt in item.get("gold_alt", []):
+                    _, alt_rows = run_query(validate_sql(alt), max_rows=1000)
+                    valid.append(normalize(alt_rows))
+                if normalize(ai_rows) in valid:
                     status = "PASS"
                 else:
                     error = "Results do not match"

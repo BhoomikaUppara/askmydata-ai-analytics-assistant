@@ -1,0 +1,23 @@
+[
+    {"id": 31, "difficulty": "tricky", "question": "Which region is doing best?",
+   "gold_sql": "SELECT region FROM sales_db.sales GROUP BY region ORDER BY SUM(sales) DESC LIMIT 1",
+   "gold_alt": ["SELECT region, SUM(sales), SUM(profit) FROM sales_db.sales GROUP BY region ORDER BY SUM(sales) DESC LIMIT 1"]},
+  {"id": 32, "difficulty": "tricky", "question": "total sales by regoin in 2024",
+   "gold_sql": "SELECT region, SUM(sales) FROM sales_db.sales WHERE order_year = 2024 GROUP BY region"},
+    {"id": 33, "difficulty": "tricky", "question": "Which products are losing money?",
+   "gold_sql": "SELECT product_name FROM sales_db.sales GROUP BY product_name HAVING SUM(profit) < 0",
+   "gold_alt": ["SELECT product_name, SUM(profit) FROM sales_db.sales GROUP BY product_name HAVING SUM(profit) < 0"]},
+  {"id": 34, "difficulty": "tricky", "question": "What percentage of employees have left?",
+   "gold_sql": "SELECT AVG(attrition_flag) * 100 FROM hr_analytics.hr_clean"},
+  {"id": 35, "difficulty": "tricky", "question": "Average order value",
+   "gold_sql": "SELECT SUM(sales) / COUNT(DISTINCT order_id) FROM sales_db.sales"},
+  {"id": 36, "difficulty": "tricky", "question": "Which month has the highest sales across all years?",
+   "gold_sql": "SELECT order_month FROM sales_db.sales GROUP BY order_month ORDER BY SUM(sales) DESC LIMIT 1",
+   "gold_alt": ["SELECT month_name FROM sales_db.sales GROUP BY order_month, month_name ORDER BY SUM(sales) DESC LIMIT 1"]},
+  {"id": 37, "difficulty": "tricky", "question": "Which department has the most employees working overtime?",
+   "gold_sql": "SELECT department FROM hr_analytics.hr_clean WHERE overtime = 'Yes' GROUP BY department ORDER BY COUNT(*) DESC LIMIT 1"},
+  {"id": 38, "difficulty": "tricky", "question": "What is the profit per unit sold in each category?",
+   "gold_sql": "SELECT category, SUM(profit) / SUM(quantity) FROM sales_db.sales GROUP BY category"},
+  {"id": 40, "difficulty": "tricky", "question": "Show employees with salary above 5000",
+   "gold_sql": "SELECT employee_id, age, gender, department, job_role, education, monthly_income, overtime, job_satisfaction, performance_rating, distance_from_home, total_working_years, years_at_company, attrition, attrition_flag, age_group, tenure_group FROM hr_analytics.hr_clean WHERE monthly_income > 5000"}
+]

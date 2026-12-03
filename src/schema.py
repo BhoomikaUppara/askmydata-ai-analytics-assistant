@@ -15,6 +15,7 @@ Notes:
 - profit_margin is a fraction (0.2233 means 22.33%). profit_margin = profit / sales.
 - For "per month" or "per year" questions use order_year and order_month.
 - month_name values are 3-letter abbreviations: 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'. For ordering by month use order_month, not month_name.
+- Data covers order_year 2022 to 2025 only. "Latest year" or "last year" means 2025.
 
 Table: hr_analytics.hr_clean (one row per employee)
 - employee_id VARCHAR, age INT, gender VARCHAR

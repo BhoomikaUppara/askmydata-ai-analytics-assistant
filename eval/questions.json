@@ -1,0 +1,22 @@
+[
+  {"id": 1, "difficulty": "easy", "question": "What is the total sales in 2024?",
+   "gold_sql": "SELECT SUM(sales) FROM sales_db.sales WHERE order_year = 2024"},
+  {"id": 2, "difficulty": "easy", "question": "How many unique orders are there?",
+   "gold_sql": "SELECT COUNT(DISTINCT order_id) FROM sales_db.sales"},
+  {"id": 3, "difficulty": "easy", "question": "How many employees have left the company?",
+   "gold_sql": "SELECT COUNT(*) FROM hr_analytics.hr_clean WHERE attrition = 'Yes'"},
+  {"id": 4, "difficulty": "easy", "question": "What is the average monthly income of employees who work overtime?",
+   "gold_sql": "SELECT AVG(monthly_income) FROM hr_analytics.hr_clean WHERE overtime = 'Yes'"},
+  {"id": 5, "difficulty": "medium", "question": "Total sales by region in 2024",
+   "gold_sql": "SELECT region, SUM(sales) FROM sales_db.sales WHERE order_year = 2024 GROUP BY region"},
+  {"id": 6, "difficulty": "medium", "question": "What is the average discount by category?",
+   "gold_sql": "SELECT category, AVG(discount) FROM sales_db.sales GROUP BY category"},
+  {"id": 7, "difficulty": "medium", "question": "Which are the top 5 states by total profit?",
+   "gold_sql": "SELECT state FROM sales_db.sales GROUP BY state ORDER BY SUM(profit) DESC LIMIT 5"},
+  {"id": 8, "difficulty": "medium", "question": "Attrition rate by department",
+   "gold_sql": "SELECT department, AVG(attrition_flag) * 100 FROM hr_analytics.hr_clean GROUP BY department"},
+  {"id": 9, "difficulty": "medium", "question": "What is the average shipping days by ship mode?",
+   "gold_sql": "SELECT ship_mode, AVG(shipping_days) FROM sales_db.sales GROUP BY ship_mode"},
+  {"id": 10, "difficulty": "hard", "question": "Top 3 products by profit in each region",
+   "gold_sql": "SELECT region, product_name, total_profit FROM (SELECT region, product_name, SUM(profit) AS total_profit, ROW_NUMBER() OVER (PARTITION BY region ORDER BY SUM(profit) DESC) AS rnk FROM sales_db.sales GROUP BY region, product_name) r WHERE rnk <= 3"}
+]

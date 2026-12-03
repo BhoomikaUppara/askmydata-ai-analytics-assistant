@@ -53,7 +53,7 @@ if __name__ == "__main__":
             sql, columns, rows = ask(q)
             print("\nSQL:", sql)
             print(columns)
-            for row in rows[:10]:
+            for row in rows[:25]:
                 print(row)
         except Exception as e:
             print("Error:", e)

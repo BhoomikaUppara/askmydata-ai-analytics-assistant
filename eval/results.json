@@ -1,0 +1,242 @@
+[
+  {
+    "id": 1,
+    "difficulty": "easy",
+    "question": "What is the total sales in 2024?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT SUM(sales) FROM sales_db.sales WHERE order_year = 2024"
+  },
+  {
+    "id": 2,
+    "difficulty": "easy",
+    "question": "How many unique orders are there?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT COUNT(DISTINCT order_id) FROM sales_db.sales"
+  },
+  {
+    "id": 3,
+    "difficulty": "easy",
+    "question": "How many employees have left the company?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT SUM(attrition_flag) FROM hr_analytics.hr_clean"
+  },
+  {
+    "id": 4,
+    "difficulty": "easy",
+    "question": "What is the average monthly income of employees who work overtime?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT AVG(monthly_income) FROM hr_analytics.hr_clean WHERE overtime = 'Yes'"
+  },
+  {
+    "id": 5,
+    "difficulty": "medium",
+    "question": "Total sales by region in 2024",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT region, SUM(sales) AS total_sales FROM sales_db.sales WHERE order_year = 2024 GROUP BY region ORDER BY total_sales DESC"
+  },
+  {
+    "id": 6,
+    "difficulty": "medium",
+    "question": "What is the average discount by category?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT category, AVG(discount) AS average_discount FROM sales_db.sales GROUP BY category"
+  },
+  {
+    "id": 7,
+    "difficulty": "medium",
+    "question": "Which are the top 5 states by total profit?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT state FROM sales_db.sales GROUP BY state ORDER BY SUM(profit) DESC LIMIT 5"
+  },
+  {
+    "id": 8,
+    "difficulty": "medium",
+    "question": "Attrition rate by department",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT department, AVG(attrition_flag) * 100 AS attrition_rate FROM hr_analytics.hr_clean GROUP BY department"
+  },
+  {
+    "id": 9,
+    "difficulty": "medium",
+    "question": "What is the average shipping days by ship mode?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT ship_mode, AVG(shipping_days) AS avg_shipping_days FROM sales_db.sales GROUP BY ship_mode"
+  },
+  {
+    "id": 10,
+    "difficulty": "hard",
+    "question": "Top 3 products by profit in each region",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT region, product_name, total_profit\nFROM (\n    SELECT region, product_name, SUM(profit) AS total_profit,\n           ROW_NUMBER() OVER (PARTITION BY region ORDER BY SUM(profit) DESC) as rn\n    FROM sales_db.sales\n    GROUP BY region, product_name\n) t\nWHERE rn <= 3"
+  },
+  {
+    "id": 11,
+    "difficulty": "easy",
+    "question": "How many unique customers are there?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT COUNT(DISTINCT customer_id) FROM sales_db.sales"
+  },
+  {
+    "id": 12,
+    "difficulty": "easy",
+    "question": "What is the total quantity sold?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT SUM(quantity) FROM sales_db.sales"
+  },
+  {
+    "id": 13,
+    "difficulty": "easy",
+    "question": "How many unique orders were placed in the West region?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT COUNT(DISTINCT order_id) FROM sales_db.sales WHERE region = 'West'"
+  },
+  {
+    "id": 14,
+    "difficulty": "easy",
+    "question": "What is the average age of employees?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT AVG(age) FROM hr_analytics.hr_clean"
+  },
+  {
+    "id": 15,
+    "difficulty": "easy",
+    "question": "How many employees are in the Sales department?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT COUNT(*) FROM hr_analytics.hr_clean WHERE department = 'Sales'"
+  },
+  {
+    "id": 16,
+    "difficulty": "medium",
+    "question": "What is the total profit by category?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT category, SUM(profit) AS total_profit FROM sales_db.sales GROUP BY category"
+  },
+  {
+    "id": 17,
+    "difficulty": "medium",
+    "question": "What is the total sales for each month of 2025?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT month_name, SUM(sales) AS total_sales FROM sales_db.sales WHERE order_year = 2025 GROUP BY order_month, month_name ORDER BY order_month"
+  },
+  {
+    "id": 18,
+    "difficulty": "medium",
+    "question": "Which customer segment has the highest total profit?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT segment FROM sales_db.sales GROUP BY segment ORDER BY SUM(profit) DESC LIMIT 1"
+  },
+  {
+    "id": 19,
+    "difficulty": "medium",
+    "question": "What is the overall profit margin percentage of each region?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT region, (SUM(profit) / SUM(sales)) * 100 AS profit_margin_percentage FROM sales_db.sales GROUP BY region"
+  },
+  {
+    "id": 20,
+    "difficulty": "medium",
+    "question": "How many order lines had a discount of more than 20 percent?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT COUNT(*) FROM sales_db.sales WHERE discount > 0.20"
+  },
+  {
+    "id": 21,
+    "difficulty": "medium",
+    "question": "What is the average monthly income by job role?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT job_role, AVG(monthly_income) AS avg_monthly_income FROM hr_analytics.hr_clean GROUP BY job_role"
+  },
+  {
+    "id": 22,
+    "difficulty": "medium",
+    "question": "Compare the attrition rate of employees who work overtime and those who do not",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT overtime, AVG(attrition_flag) * 100 AS attrition_rate FROM hr_analytics.hr_clean GROUP BY overtime"
+  },
+  {
+    "id": 23,
+    "difficulty": "medium",
+    "question": "What is the average job satisfaction by department?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT department, AVG(job_satisfaction) AS average_job_satisfaction FROM hr_analytics.hr_clean GROUP BY department"
+  },
+  {
+    "id": 24,
+    "difficulty": "medium",
+    "question": "How many employees are there in each age group?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT age_group, COUNT(*) AS employee_count FROM hr_analytics.hr_clean GROUP BY age_group ORDER BY age_group;"
+  },
+  {
+    "id": 25,
+    "difficulty": "medium",
+    "question": "Which department has the highest average monthly income?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT department FROM hr_analytics.hr_clean GROUP BY department ORDER BY AVG(monthly_income) DESC LIMIT 1"
+  },
+  {
+    "id": 26,
+    "difficulty": "hard",
+    "question": "Which sub-categories have a negative total profit?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT sub_category FROM sales_db.sales GROUP BY sub_category HAVING SUM(profit) < 0"
+  },
+  {
+    "id": 27,
+    "difficulty": "hard",
+    "question": "Top 3 customer names by total sales in each segment",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "WITH ranked_customers AS (\n    SELECT \n        segment,\n        customer_name,\n        SUM(sales) AS total_sales,\n        ROW_NUMBER() OVER(PARTITION BY segment ORDER BY SUM(sales) DESC) AS rk\n    FROM sales_db.sales\n    GROUP BY segment, customer_name\n)\nSELECT \n    segment,\n    customer_name,\n    total_sales\nFROM ranked_customers\nWHERE rk <= 3\nORDER BY segment, total_sales DESC;"
+  },
+  {
+    "id": 28,
+    "difficulty": "hard",
+    "question": "For each region, which category has the highest total sales?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT region, category, total_sales\nFROM (\n    SELECT region, category, SUM(sales) AS total_sales,\n           ROW_NUMBER() OVER (PARTITION BY region ORDER BY SUM(sales) DESC) as rn\n    FROM sales_db.sales\n    GROUP BY region, category\n) t\nWHERE rn = 1"
+  },
+  {
+    "id": 29,
+    "difficulty": "hard",
+    "question": "Which job roles have an attrition rate above the company average?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT job_role FROM hr_analytics.hr_clean GROUP BY job_role HAVING AVG(attrition_flag) > (SELECT AVG(attrition_flag) FROM hr_analytics.hr_clean)"
+  },
+  {
+    "id": 30,
+    "difficulty": "hard",
+    "question": "What is the sales growth percentage from 2024 to 2025?",
+    "status": "PASS",
+    "error": "",
+    "ai_sql": "SELECT \n    ((SUM(CASE WHEN order_year = 2025 THEN sales ELSE 0 END) - SUM(CASE WHEN order_year = 2024 THEN sales ELSE 0 END)) / SUM(CASE WHEN order_year = 2024 THEN sales ELSE 0 END)) * 100 AS sales_growth_percentage\nFROM sales_db.sales\nWHERE order_year IN (2024, 2025)"
+  }
+]

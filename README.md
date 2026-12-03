@@ -2,6 +2,8 @@
 
 Ask business questions in plain English and get answers from a MySQL database. The assistant uses Google Gemini to convert the question into SQL, validates the SQL for safety, runs it, and shows the result.
 
+![AskMyData demo](docs/screenshot.png)
+
 ## How it works
 
 1. User asks a question, e.g. "Total sales by region in 2024"
@@ -64,6 +66,12 @@ Run the assistant:
 
 ```bash
 python -m src.text_to_sql
+```
+
+Run the web app:
+
+```bash
+python -m streamlit run app.py
 ```
 
 Run the evaluation:

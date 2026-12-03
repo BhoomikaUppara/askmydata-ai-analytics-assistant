@@ -6,3 +6,4 @@ python-dotenv
 pandas
 pytest
 google-genai
+streamlit==1.68.0

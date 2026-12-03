@@ -82,7 +82,7 @@ python -m eval.run_eval
 
 ## Tech stack
 
-Python, MySQL, Google Gemini API (`google-genai`), pandas, pytest
+Python, MySQL, Google Gemini API (`google-genai`), Streamlit, pandas, pytest
 
 ## Safety
 

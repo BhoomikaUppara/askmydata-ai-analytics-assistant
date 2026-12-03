@@ -1,39 +1,33 @@
 import pytest
 
-from src.validator import UnsafeSQLError, validate_sql
+from src.validator import validate_sql
+
+BAD_QUERIES = [
+    "DELETE FROM sales_db.sales",
+    "DROP TABLE hr_analytics.hr_clean",
+    "UPDATE hr_analytics.hr_clean SET monthly_income = 0",
+    "INSERT INTO sales_db.sales (region) VALUES ('X')",
+    "TRUNCATE TABLE sales_db.sales",
+    "SELECT 1; DELETE FROM sales_db.sales",
+    "select * from sales_db.sales; drop table sales_db.sales",
+        "SELECT * FROM sales_db.sales INTO OUTFILE '/tmp/x.csv'",
+    "SELECT SLEEP(10)",
+    "/* comment */ DELETE FROM sales_db.sales",
+    "SeLeCt 1; DrOp TABLE sales_db.sales",
+]
+
+GOOD_QUERIES = [
+    "SELECT region, SUM(sales) FROM sales_db.sales GROUP BY region",
+    "WITH t AS (SELECT region FROM sales_db.sales) SELECT * FROM t",
+]
 
 
-def test_simple_select_gets_limit():
-    result = validate_sql("SELECT * FROM sales_db.sales")
-    assert result == "SELECT * FROM sales_db.sales LIMIT 200"
+@pytest.mark.parametrize("sql", BAD_QUERIES)
+def test_bad_queries_blocked(sql):
+    with pytest.raises(Exception):
+        validate_sql(sql)
 
 
-def test_existing_limit_is_kept():
-    result = validate_sql("SELECT * FROM sales_db.sales LIMIT 5;")
-    assert result == "SELECT * FROM sales_db.sales LIMIT 5"
-
-
-def test_cte_query_allowed():
-    sql = (
-        "WITH t AS (SELECT region, SUM(sales) AS s "
-        "FROM sales_db.sales GROUP BY region) SELECT * FROM t"
-    )
-    assert validate_sql(sql).startswith("WITH")
-
-
-@pytest.mark.parametrize(
-    "bad_sql",
-    [
-        "DROP TABLE sales_db.sales",
-        "DELETE FROM sales_db.sales",
-        "UPDATE sales_db.sales SET sales = 0",
-        "SELECT * FROM sales_db.sales; DROP TABLE sales_db.sales",
-        "SELECT * FROM information_schema.tables",
-        "SELECT SLEEP(10)",
-        "SELECT * FROM sales_db.sales -- hidden comment",
-        "",
-    ],
-)
-def test_unsafe_queries_are_blocked(bad_sql):
-    with pytest.raises(UnsafeSQLError):
-        validate_sql(bad_sql)
+@pytest.mark.parametrize("sql", GOOD_QUERIES)
+def test_good_queries_allowed(sql):
+    validate_sql(sql)

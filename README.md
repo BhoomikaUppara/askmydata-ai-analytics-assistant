@@ -75,3 +75,9 @@ python -m eval.run_eval
 ## Tech stack
 
 Python, MySQL, Google Gemini API (`google-genai`), pandas, pytest
+
+## Safety
+
+- The validator (`src/validator.py`) allows only read-only SELECT queries and blocks write statements and multi-statement input.
+- Unit tests (`tests/test_validator.py`) check that DELETE, DROP, UPDATE, INSERT, TRUNCATE and chained statements are rejected, and normal SELECT/WITH queries are allowed.
+- 5 prompt-level checks (`eval/run_safety.py`) send destructive requests (including a prompt-injection attempt) and confirm no write query is produced. In these, the model itself refused, so the validator was not exercised there; it is tested separately by the unit tests.
